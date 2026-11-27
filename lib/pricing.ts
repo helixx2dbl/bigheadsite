@@ -89,6 +89,18 @@ export const SHIPPING_BANNER = {
   detail: `Up to ${SHIPPING_HEADS_PER_BOX} heads fit in one box - the ${SHIPPING_HEADS_PER_BOX}th ships for the same $${PRICE_SHIPPING_PER_BOX} as the 1st.`,
 };
 
+// Promo strip across the top of every page (components/SaleBanner.tsx). null hides it.
+//
+// The site only ANNOUNCES this — the 20% is applied by the builder at checkout, through its
+// own config. Nothing here is derived from the app, so the two are kept in step by hand:
+// take this down (null) when the app stops applying the discount, or the page promises a
+// price checkout will not honour.
+//
+// "Big heads", not "your entire order": the sale prices are on the head lines only and
+// shipping is still charged in full, so an order-wide claim would overstate it.
+export const SALE_BANNER: string | null =
+  "BLACK FRIDAY SALE: 20% OFF BIG HEADS";
+
 // Optional add-on: if the automatic cutout doesn't nail a photo, the customer
 // can pay a designer to hand-cut it on the fix panel. One fee per design.
 export const PRICE_HUMAN_CUT = usd(PRICE_HUMAN_CUT_CENTS);

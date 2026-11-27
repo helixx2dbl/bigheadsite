@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { BUILD_HREF, FIND_ORDER_HREF } from "@/lib/pricing";
+import SaleBanner from "@/components/SaleBanner";
 
 export default function Nav() {
   const [solid, setSolid] = useState(false);
@@ -23,6 +24,7 @@ export default function Nav() {
           : "bg-gradient-to-b from-ink/40 to-transparent"
       }`}
     >
+      <SaleBanner />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5">
         <a href="#top" className="flex shrink-0 items-center gap-3">
           <Image

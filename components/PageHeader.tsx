@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BUILD_HREF } from "@/lib/pricing";
+import SaleBanner from "@/components/SaleBanner";
 
 // Simple solid header for interior pages (policies, contact). Unlike the landing
 // Nav it has no hero to sit over, so it stays solid cream and just gets you home
@@ -8,6 +9,7 @@ import { BUILD_HREF } from "@/lib/pricing";
 export default function PageHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-cream/90 backdrop-blur-md">
+      <SaleBanner />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-5">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
