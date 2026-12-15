@@ -112,6 +112,34 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }}
         />
+        {/* First-party attribution (2026-12-10). Keeps the first and the last marketing touch
+            (utm tags, gclid / gbraid / wbraid, fbclid, landing path, outside referrer) in a cookie
+            on .bigheadbuilder.com. The builder's API reads it when a cart starts and when an order
+            is placed, which is how the admin knows which campaign an order came from. A cookie and
+            not localStorage because the purchase happens on app.bigheadbuilder.com, and storage
+            does not cross origins. THE SAME SCRIPT is in the builder's app/index.php; change both
+            together. Must stay free of backslashes, backticks and dollar-braces. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{
+var own=function(h){return h==='bigheadbuilder.com'||h.slice(-19)==='.bigheadbuilder.com';};
+var q=new URLSearchParams(location.search),t={},n=0;
+var keys={s:'utm_source',m:'utm_medium',c:'utm_campaign',ct:'utm_content',t:'utm_term',g:'gclid',gb:'gbraid',wb:'wbraid',fb:'fbclid'};
+for(var k in keys){var v=q.get(keys[k]);if(v){t[k]=v.slice(0,(k==='g'||k==='gb'||k==='wb'||k==='fb')?220:120);n++;}}
+var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+var outside=ref!==''&&!own(ref)&&ref!==location.hostname;
+var cur=null,m=document.cookie.match(/(?:^|; )bhb_attr=([^;]*)/);
+if(m){try{cur=JSON.parse(decodeURIComponent(m[1]));}catch(e){cur=null;}}
+if(n===0&&!outside&&cur){return;}
+if(outside){t.r=ref.slice(0,100);}
+t.lp=location.pathname.slice(0,120);t.at=Math.floor(Date.now()/1000);
+var next={f:(cur&&cur.f)||t,l:t},text=encodeURIComponent(JSON.stringify(next));
+if(text.length>3800){next.f={s:next.f.s,m:next.f.m,c:next.f.c,at:next.f.at};text=encodeURIComponent(JSON.stringify(next));}
+if(text.length>3800){return;}
+document.cookie='bhb_attr='+text+'; path=/; max-age=7776000; SameSite=Lax'+(own(location.hostname)?'; domain=.bigheadbuilder.com':'')+(location.protocol==='https:'?'; Secure':'');
+}catch(e){}})();`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `!function(f,b,e,v,n,t,s)
