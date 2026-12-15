@@ -99,7 +99,7 @@ export const SHIPPING_BANNER = {
 // "Big heads", not "your entire order": the sale prices are on the head lines only and
 // shipping is still charged in full, so an order-wide claim would overstate it.
 export const SALE_BANNER: string | null =
-  "BLACK FRIDAY SALE: 20% OFF BIG HEADS";
+  "WINTER SALE: 20% OFF BIG HEADS";
 
 // Optional add-on: if the automatic cutout doesn't nail a photo, the customer
 // can pay a designer to hand-cut it on the fix panel. One fee per design.
