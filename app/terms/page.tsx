@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/legal/PolicyPage";
+import { MAILING_ADDRESS } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Terms of Service | BigHead Builder",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <PolicyPage kicker="the ground rules" title="Terms of Service" updated="August 2026">
+    <PolicyPage kicker="the ground rules" title="Terms of Service" updated="December 2026">
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) are an agreement between you and BigHead Builder
         (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) covering your use of bigheadbuilder.com
@@ -146,9 +147,9 @@ export default function TermsPage() {
       <p>
         BigHead Builder
         <br />
-        7184 Boekel Rd
+        {MAILING_ADDRESS.street}
         <br />
-        Rathdrum, ID 83858
+        {MAILING_ADDRESS.cityStateZip}
       </p>
     </PolicyPage>
   );

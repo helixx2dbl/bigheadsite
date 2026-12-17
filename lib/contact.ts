@@ -3,6 +3,6 @@ export const CONTACT_EMAIL = "Tyler@bigheadbuilder.com";
 
 export const MAILING_ADDRESS = {
   name: "BigHead Builder",
-  street: "7184 Boekel Rd",
-  cityStateZip: "Rathdrum, ID 83858",
+  street: "730 S Clearwater Loop #201",
+  cityStateZip: "Post Falls, ID 83854",
 };

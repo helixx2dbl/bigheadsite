@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/legal/PolicyPage";
+import { MAILING_ADDRESS } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | BigHead Builder",
@@ -221,9 +222,9 @@ export default function PrivacyPolicyPage() {
       <p>
         BigHead Builder
         <br />
-        7184 Boekel Rd
+        {MAILING_ADDRESS.street}
         <br />
-        Rathdrum, ID 83858
+        {MAILING_ADDRESS.cityStateZip}
       </p>
     </PolicyPage>
   );

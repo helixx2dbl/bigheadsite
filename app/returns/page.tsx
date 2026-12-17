@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/legal/PolicyPage";
+import { MAILING_ADDRESS } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Return & Refund Policy | BigHead Builder",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ReturnPolicyPage() {
   return (
-    <PolicyPage kicker="if something's off" title="Return & Refund Policy" updated="August 2026">
+    <PolicyPage kicker="if something's off" title="Return & Refund Policy" updated="December 2026">
       <p>
         We want you to love your BigHead. Because every head is custom-printed from your photo and made
         to order, we can&rsquo;t resell a returned one, but we stand fully behind our work, and if
@@ -47,9 +48,9 @@ export default function ReturnPolicyPage() {
       <p>
         BigHead Builder Returns
         <br />
-        7184 Boekel Rd
+        {MAILING_ADDRESS.street}
         <br />
-        Rathdrum, ID 83858
+        {MAILING_ADDRESS.cityStateZip}
       </p>
       <p>
         Return shipping is the buyer&rsquo;s responsibility unless the return is due to damage, a defect,
