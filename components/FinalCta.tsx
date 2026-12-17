@@ -5,11 +5,13 @@ import { motion } from "framer-motion";
 import {
   BUILD_HREF,
   PRICE_FROM,
+  PRICE_FROM_WAS,
   PRICE_SHIPPING_PER_BOX,
   SHIPPING_HEADS_PER_BOX,
   SHIP_DAYS_LABEL,
   SIZE_INCHES,
 } from "@/lib/pricing";
+import WasPrice from "@/components/WasPrice";
 
 export default function FinalCta() {
   return (
@@ -75,7 +77,10 @@ export default function FinalCta() {
             <span className="text-cream/35" aria-hidden>
               ·
             </span>
-            <span>from ${PRICE_FROM}</span>
+            <span>
+              from <WasPrice price={PRICE_FROM_WAS} className="text-cream/75" />{" "}
+              ${PRICE_FROM}
+            </span>
             <span className="text-cream/35" aria-hidden>
               ·
             </span>

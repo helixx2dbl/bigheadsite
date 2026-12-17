@@ -6,8 +6,24 @@
 // BIGHEAD_HUMANCUT_PRODUCT_DATA. Prices are held in CENTS here exactly as they
 // are there, so a change on either side is an obvious diff rather than a float
 // that drifted. Render them with usd().
-const PRICE_FIRST_CENTS = 2500;
-const PRICE_DUPLICATE_CENTS = 1750;
+//
+// LIST is the app's "price", SALE its "saleprice" (what checkout charges while its "sale"
+// flag is on). The live sale is set in the admin's Configs, not in Config.js. While ON_SALE
+// is true the site shows the sale price with the list price struck through beside it, which
+// is what Google requires before Merchant Center may carry a sale price.
+//
+// Ending the sale: ON_SALE = false and SALE_BANNER = null.
+// Making the sale price permanent: put it in LIST, then the same two changes.
+// Either way, change Configs and Merchant Center at the same time.
+const ON_SALE: boolean = true;
+const LIST_FIRST_CENTS = 2500;
+const LIST_DUPLICATE_CENTS = 1750;
+const SALE_FIRST_CENTS = 2000;
+const SALE_DUPLICATE_CENTS = 1400;
+
+// What checkout actually charges today.
+const PRICE_FIRST_CENTS = ON_SALE ? SALE_FIRST_CENTS : LIST_FIRST_CENTS;
+const PRICE_DUPLICATE_CENTS = ON_SALE ? SALE_DUPLICATE_CENTS : LIST_DUPLICATE_CENTS;
 const PRICE_HUMAN_CUT_CENTS = 500;
 
 // "$25", but "$17.50" — marketing copy wants the cents only when they exist.
@@ -21,6 +37,9 @@ export const SIZE_INCHES = 24;
 
 // The headline number: the first print of any one design.
 export const PRICE_FROM = usd(PRICE_FIRST_CENTS);
+
+// The crossed-out price beside it. null when there is no sale.
+export const PRICE_FROM_WAS: string | null = ON_SALE ? usd(LIST_FIRST_CENTS) : null;
 
 // IMPORTANT: the discount is per DESIGN, not per order. The app charges the
 // full price for the first copy of each face and the duplicate price only for
@@ -59,6 +78,8 @@ export type PriceRow = {
   label: string;
   /** null renders no dollar amount — the row is carried by its note. */
   price: string | null;
+  /** The list price, struck through. null when there is no sale. */
+  was: string | null;
   note?: string;
 };
 
@@ -69,10 +90,11 @@ export type PriceRow = {
 // directly under row 0, put "of that design" back in the label, or the block
 // reads as the per-ORDER volume discount the note above warns about.
 export const PRICE_ROWS: readonly PriceRow[] = [
-  { label: "First print of a design", price: PRICE_FROM },
+  { label: "First print of a design", price: PRICE_FROM, was: PRICE_FROM_WAS },
   {
     label: "Additional copies",
     price: PRICE_DUPLICATE,
+    was: ON_SALE ? usd(LIST_DUPLICATE_CENTS) : null,
     note: `save ${DUPLICATE_SAVE_PERCENT}%`,
   },
 ];
@@ -91,10 +113,10 @@ export const SHIPPING_BANNER = {
 
 // Promo strip across the top of every page (components/SaleBanner.tsx). null hides it.
 //
-// The site only ANNOUNCES this — the 20% is applied by the builder at checkout, through its
-// own config. Nothing here is derived from the app, so the two are kept in step by hand:
-// take this down (null) when the app stops applying the discount, or the page promises a
-// price checkout will not honour.
+// The discount is applied by the builder at checkout, through its own config. Nothing here is
+// derived from the app, so the two are kept in step by hand: take this down (null), along
+// with ON_SALE above, when the app stops applying the discount, or the page promises a price
+// checkout will not honour.
 //
 // "Big heads", not "your entire order": the sale prices are on the head lines only and
 // shipping is still charged in full, so an order-wide claim would overstate it.

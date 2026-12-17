@@ -6,9 +6,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   BUILD_HREF,
   PRICE_FROM,
+  PRICE_FROM_WAS,
   SHIP_DAYS_LABEL,
   SIZE_INCHES,
 } from "@/lib/pricing";
+import WasPrice from "@/components/WasPrice";
 
 function StampLetter({
   children,
@@ -184,7 +186,8 @@ export default function Hero() {
                 ·
               </span>
               <span>
-                From <span className="text-berry">${PRICE_FROM}</span>
+                From <WasPrice price={PRICE_FROM_WAS} className="text-ink/60" />{" "}
+                <span className="text-berry">${PRICE_FROM}</span>
               </span>
               <span className="text-ink/25" aria-hidden>
                 ·

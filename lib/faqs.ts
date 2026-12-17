@@ -7,7 +7,7 @@
 //
 // Shipping figures are interpolated from lib/pricing.ts rather than typed in: these answers
 // promised free shipping for a while after checkout started charging.
-import { PRICE_SHIPPING_PER_BOX, SHIPPING_HEADS_PER_BOX, SIZE_INCHES } from "@/lib/pricing";
+import { DUPLICATE_SAVE_PERCENT, PRICE_DUPLICATE, PRICE_FROM, PRICE_SHIPPING_PER_BOX, SHIPPING_HEADS_PER_BOX, SIZE_INCHES } from "@/lib/pricing";
 import { BOARD_MATERIAL, OTHERS_SIZE_INCHES } from "@/lib/compare";
 
 export const faqs = [
@@ -29,7 +29,7 @@ export const faqs = [
   {
     id: "price",
     q: "How much do they cost?",
-    a: `$25 for the first print of a design, and $17.50 for every extra copy of that same design - 30% off. So one face printed three times is $25 + $17.50 + $17.50. Three different faces is $25 each, because each one is a new design to cut. Shipping is a flat $${PRICE_SHIPPING_PER_BOX} per box, and up to ${SHIPPING_HEADS_PER_BOX} heads fit in a box.`,
+    a: `$${PRICE_FROM} for the first print of a design, and $${PRICE_DUPLICATE} for every extra copy of that same design - ${DUPLICATE_SAVE_PERCENT}% off. So one face printed three times is $${PRICE_FROM} + $${PRICE_DUPLICATE} + $${PRICE_DUPLICATE}. Three different faces is $${PRICE_FROM} each, because each one is a new design to cut. Shipping is a flat $${PRICE_SHIPPING_PER_BOX} per box, and up to ${SHIPPING_HEADS_PER_BOX} heads fit in a box.`,
   },
   {
     id: "photo",
@@ -59,7 +59,7 @@ export const faqs = [
   {
     id: "group",
     q: "Can I order a bunch for a group?",
-    a: "Absolutely - one order can hold up to nine different faces, and as many copies of each as you like. The saving is on copies rather than order size: extra prints of the same face are $17.50 instead of $25. The whole crew ships together in one box.",
+    a: `Absolutely - one order can hold up to nine different faces, and as many copies of each as you like. The saving is on copies rather than order size: extra prints of the same face are $${PRICE_DUPLICATE} instead of $${PRICE_FROM}. The whole crew ships together in one box.`,
   },
   {
     id: "split",

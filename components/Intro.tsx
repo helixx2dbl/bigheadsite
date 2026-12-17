@@ -7,10 +7,12 @@ import InfoLink from "./InfoLink";
 import {
   BUILD_DAYS,
   PRICE_FROM,
+  PRICE_FROM_WAS,
   PRICE_ROWS,
   SHIPPING_BANNER,
   SIZE_INCHES,
 } from "@/lib/pricing";
+import WasPrice from "@/components/WasPrice";
 
 const fadeUp = {
   initial: { opacity: 0, y: 40 },
@@ -67,7 +69,8 @@ export default function Intro() {
             </div>
             <div>
               <p className="text-2xl font-black text-berry md:text-3xl">
-                ${PRICE_FROM}
+                ${PRICE_FROM}{" "}
+                <WasPrice price={PRICE_FROM_WAS} className="text-base text-ink/60 md:text-lg" />
               </p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-ink/55 md:text-sm">
                 starting price
@@ -146,6 +149,7 @@ export default function Intro() {
                     </span>
                     <span className="flex items-baseline gap-2 text-sm font-black text-berry md:text-base">
                       {row.price !== null && <span>${row.price}</span>}
+                      <WasPrice price={row.was} className="text-ink/60" />
                       {row.note && (
                         <span className="rounded-full bg-teal/12 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-teal-deep md:text-xs">
                           {row.note}
