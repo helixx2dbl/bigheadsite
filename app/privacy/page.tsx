@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <PolicyPage kicker="the fine print" title="Privacy Policy" updated="September 2026">
+    <PolicyPage kicker="the fine print" title="Privacy Policy" updated="December 2026">
       <p>
         BigHead Builder (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) turns the photos
         you send us into big heads on a stick. We take the trust that requires seriously, especially
@@ -72,6 +72,15 @@ export default function PrivacyPolicyPage() {
         do their job for your order. We also share a limited amount of information with Google and Meta
         to measure our advertising, which is described in full under{" "}
         <strong>Cookies &amp; advertising</strong>{" "}below.
+      </p>
+
+      <h2>Google Customer Reviews</h2>
+      <p>
+        After you order, Google may ask whether you&rsquo;d like to review us. To offer that, the
+        confirmation page gives Google your email address, order number, delivery country, and
+        estimated delivery date. If you say yes, Google emails you a short survey after your order
+        should have arrived. If you say no, you won&rsquo;t get one. Google handles that information
+        under its own privacy policy.
       </p>
 
       <h2>Cookies &amp; advertising</h2>
